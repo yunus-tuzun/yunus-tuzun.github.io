@@ -1,6 +1,6 @@
 ---
-title: 'Notes on SAP Development with an AI Agent'
-description: 'An LLM knows only its context. Instructions kept as rows in Deryo, and a live copy of SAP, give the agent facts instead of guesses.'
+title: 'Notes on Designing AI Coding Agents for End-to-End SAP Development Across Business Processes'
+description: 'A model for keeping LLM context manageable, understandable and systematic in SAP development, with instructions, feedback and results kept in Deryo.'
 date: 2026-12-24
 tags: ['sap', 'abap', 'llm', 'coding-agents', 'architecture']
 authors: ['yunus-tuzun']
@@ -8,36 +8,22 @@ lang: 'en'
 draft: false
 ---
 
-Notes from building an approval workflow on SAP with an AI coding agent.
+While producing usable pieces of software from context, an LLM can run into certain limits and difficulties. The solution model below was developed to address them.
 
-## An agent knows only its context
+The aim is to let the LLM work with its context in a manageable, understandable and systematic way, to fill gaps faster, to increase productivity through parallel agent and parallel task management, and to offer a more controllable application development experience. How can this be achieved?
 
-An LLM predicts text from what is in front of it: its **context**. An agent is an LLM that can also use tools, such as reading files, running commands and writing code. It works in a loop: look, act, check the result.
+What kind of environment is needed to interact with an LLM, beyond a chat box? For this, an application development interface was configured on the [Deryo](/blog/deryo-architecture-notes) no-code platform, using datasets, relations and views. The entire customer task list is kept here.
 
-Two limits follow. The context is finite, and a new session starts empty. When a fact is missing, the model tends to fill the gap with something that sounds right. So the important facts must live **outside the chat**, where the agent can look them up.
+The relations can be defined as follows.
 
-## Instructions are rows in Deryo
+Everything of value that is subject to implementation is a **User Instruction**; whatever is completed through agent interaction can be distributed from the **Agent Done** dataset. The steps in between consist of feedback between the agent and the user. The diagram below shows this structure. The work items that serve as a reference for setting up the loops are also in the task list area. This keeps sessions shorter and more efficient, and provides an observable development structure free of repetition.
 
-[Deryo](/blog/deryo-architecture-notes) is a self-hosted no-code platform: tables, relations and views are defined on screen, without writing an app. The work list is built there.
+![An instruction in the internal app links to an item in the customer task list through a read-only view and goes to the agent; if it is clear, the agent does the work and writes an Agent Done row, otherwise it writes Agent Feedback, a person answers with User Feedback, and the agent decides again](./instruction-loop.svg)
 
-Every matter is a row in a **User Instructions** table. The agent either does the work and writes an **Agent Done** row, or asks through **Agent Feedback**. A person answers with **User Feedback**, and the loop continues until the work is done.
-
-![An instruction goes to the agent; if it is clear, the agent does the work and writes an Agent Done row, otherwise it writes Agent Feedback, a person answers with User Feedback, and the agent decides again](./instruction-loop.svg)
-
-Every row links to its instruction. A new session reads that one instruction and its answers, not weeks of chat, so the context stays small and relevant.
-
-## The customer's list stays separate
-
-Customer items live in their own Deryo app. The internal list shows them as a **read-only view**, and each instruction links to the item it came from. The item says **what is wanted**; the instruction says **what will be done**. The internal conversation is not visible to the customer.
-
-## A copy of what is really there
-
-The source says **what should be in SAP**. A separate live copy says **what is in SAP**. It is filled only from the system, never by hand.
+So what about the software components of the resulting product? The source, where the LLM's productivity is reflected, and the target inside the SAP system reach the actual goal through versioning between them and development operations tools. The structure is shown below. Comparisons and validations, which are subject to error management, also have their place in this work cycle.
 
 ![The source is pushed to SAP, the real state is read back into a separate live copy, and the two are compared](./source-and-live.svg)
 
-If someone changes something directly in SAP, the comparison shows it and the change is taken back into the source. After each push the comparison runs again, because a command that ends without an error is not proof.
+## The general rule behind it all
 
-## The rule behind it all
-
-**Every state has one place and one writer.** Status belongs to the person, the source to the agent, the live copy to SAP itself. The agent can then work quickly, because what was asked and what is really running can both be looked up instead of remembered.
+Every state should have its own writer and be assigned to the right roles and tools according to its status. Validations should be open to user interaction, not left to the agent, and should proceed in real time.

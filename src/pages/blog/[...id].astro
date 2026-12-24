@@ -1,4 +1,5 @@
 ---
+import AiLabel from '@/components/AiLabel.astro'
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Link from '@/components/Link.astro'
 import PostHead from '@/components/PostHead.astro'
@@ -204,6 +205,14 @@ try {
           >
             <span>{formatDate(post.data.date, lang)}</span>
           </div>
+
+          {
+            post.data.ai && (
+              <div class="flex w-full items-center justify-center gap-2 py-2 sm:w-fit sm:px-2 sm:py-0 first:sm:pl-0 last:sm:pr-0">
+                <AiLabel usage={post.data.ai} lang={lang} />
+              </div>
+            )
+          }
 
           <div
             class="flex w-full items-center justify-center gap-2 py-2 sm:w-fit sm:px-2 sm:py-0 first:sm:pl-0 last:sm:pr-0"

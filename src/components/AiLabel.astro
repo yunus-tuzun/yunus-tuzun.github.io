@@ -1,0 +1,22 @@
+---
+import { badgeVariants } from '@/components/ui/badge'
+import { useTranslations, type Lang } from '@/i18n/ui'
+import { cn } from '@/lib/utils'
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  usage: NonNullable<CollectionEntry<'blog'>['data']['ai']>
+  lang: Lang
+  class?: string
+}
+
+const { usage, lang, class: className } = Astro.props
+const t = useTranslations(lang)
+---
+
+<span
+  class={cn(badgeVariants({ variant: 'outline' }), className)}
+  title={t(`ai.${usage}.hint`)}
+>
+  {t(`ai.${usage}`)}
+</span>

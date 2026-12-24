@@ -61,6 +61,13 @@ export const ui = {
     'toc.overview': 'Overview',
     'readingTime': 'min read',
 
+    'ai.none': 'No AI Usage',
+    'ai.none.hint': 'Written without AI',
+    'ai.corrected': 'AI Corrected',
+    'ai.corrected.hint': 'Written by the author; AI corrected or translated the text',
+    'ai.generated': 'AI Generated',
+    'ai.generated.hint': 'Drafted by AI, directed and reviewed by the author',
+
     'tags.title': 'Tags',
     'tags.taggedWith': 'Notes tagged with',
     'tags.collection': 'A collection of notes tagged with',

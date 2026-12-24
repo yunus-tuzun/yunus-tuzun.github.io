@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/utils'
 import { getTagVariant } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
 import type { CollectionEntry } from 'astro:content'
+import AiLabel from './AiLabel.astro'
 import Link from './Link.astro'
 import { localizePath } from '@/i18n/ui'
 
@@ -55,6 +56,14 @@ const subpostCount = !isSubpost(entry.id) ? await getSubpostCount(entry.id) : 0
           <Icon name="lucide:clock" class="size-3 text-primary/70" />
           {readTime}
         </span>
+        {
+          entry.data.ai && (
+            <>
+              <span class="text-muted-foreground/40">·</span>
+              <AiLabel usage={entry.data.ai} lang={entry.data.lang} class="px-1.5 text-[10px] text-muted-foreground" />
+            </>
+          )
+        }
         {
           subpostCount > 0 && (
             <>

@@ -1,0 +1,43 @@
+---
+title: 'Notes on SAP Development with an AI Agent'
+description: 'An LLM knows only its context. Instructions kept as rows in Deryo, and a live copy of SAP, give the agent facts instead of guesses.'
+date: 2026-12-24
+tags: ['sap', 'abap', 'llm', 'coding-agents', 'architecture']
+authors: ['yunus-tuzun']
+lang: 'en'
+draft: false
+---
+
+Notes from building an approval workflow on SAP with an AI coding agent.
+
+## An agent knows only its context
+
+An LLM predicts text from what is in front of it: its **context**. An agent is an LLM that can also use tools, such as reading files, running commands and writing code. It works in a loop: look, act, check the result.
+
+Two limits follow. The context is finite, and a new session starts empty. When a fact is missing, the model tends to fill the gap with something that sounds right. So the important facts must live **outside the chat**, where the agent can look them up.
+
+## Instructions are rows in Deryo
+
+[Deryo](/blog/deryo-architecture-notes) is a self-hosted no-code platform: tables, relations and views are defined on screen, without writing an app. The work list is built there.
+
+Every matter is a row in a **User Instructions** table. The agent either does the work and writes an **Agent Done** row, or asks through **Agent Feedback**. A person answers with **User Feedback**, and the loop continues until the work is done.
+
+![An instruction goes to the agent; if it is clear, the agent does the work and writes an Agent Done row, otherwise it writes Agent Feedback, a person answers with User Feedback, and the agent decides again](./instruction-loop.svg)
+
+Every row links to its instruction. A new session reads that one instruction and its answers, not weeks of chat, so the context stays small and relevant.
+
+## The customer's list stays separate
+
+Customer items live in their own Deryo app. The internal list shows them as a **read-only view**, and each instruction links to the item it came from. The item says **what is wanted**; the instruction says **what will be done**. The internal conversation is not visible to the customer.
+
+## A copy of what is really there
+
+The source says **what should be in SAP**. A separate live copy says **what is in SAP**. It is filled only from the system, never by hand.
+
+![The source is pushed to SAP, the real state is read back into a separate live copy, and the two are compared](./source-and-live.svg)
+
+If someone changes something directly in SAP, the comparison shows it and the change is taken back into the source. After each push the comparison runs again, because a command that ends without an error is not proof.
+
+## The rule behind it all
+
+**Every state has one place and one writer.** Status belongs to the person, the source to the agent, the live copy to SAP itself. The agent can then work quickly, because what was asked and what is really running can both be looked up instead of remembered.

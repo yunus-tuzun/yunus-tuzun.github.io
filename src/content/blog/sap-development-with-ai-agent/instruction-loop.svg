@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="300" rx="12" fill="#f8fafc"/>
+  <text x="24" y="34" font-size="15" font-weight="600" fill="#0f172a">The agent finishes the work or asks; it never guesses</text>
+
+  <g fill="none" stroke="#64748b" stroke-width="1.25">
+    <path d="M204 110H254" marker-end="url(#a)"/>
+    <path d="M404 110H554" marker-end="url(#a)"/>
+    <path d="M330 154V212" marker-end="url(#a)"/>
+    <path d="M420 240H554" marker-end="url(#a)"/>
+    <path d="M645 212V178H367V134" marker-end="url(#a)"/>
+    <rect x="240" y="212" width="180" height="56" rx="8"/>
+    <rect x="556" y="212" width="180" height="56" rx="8"/>
+    <rect x="556" y="82" width="180" height="56" rx="8"/>
+    <polygon points="256,110 330,66 404,110 330,154"/>
+  </g>
+  <rect x="24" y="82" width="180" height="56" rx="8" fill="#6366f1" fill-opacity="0.12" stroke="#6366f1" stroke-width="2"/>
+
+  <g text-anchor="middle">
+    <text x="114" y="106" font-weight="600" fill="#0f172a">User Instruction</text>
+    <text x="114" y="124" font-size="11.5" fill="#0f172a">new → open → done</text>
+    <text x="114" y="158" font-size="11.5" fill="#475569">only a person sets status</text>
+    <text x="330" y="114" fill="#0f172a">Clear enough?</text>
+    <text x="646" y="106" font-weight="600" fill="#0f172a">Agent Done</text>
+    <text x="646" y="124" font-size="11.5" fill="#475569">what was finished</text>
+    <text x="330" y="236" font-weight="600" fill="#0f172a">Agent Feedback</text>
+    <text x="330" y="254" font-size="11.5" fill="#475569">asks a question</text>
+    <text x="646" y="236" font-weight="600" fill="#0f172a">User Feedback</text>
+    <text x="646" y="254" font-size="11.5" fill="#475569">a person answers</text>
+    <text x="479" y="102" font-size="11.5" fill="#475569">yes, do the work</text>
+    <text x="488" y="232" font-size="11.5" fill="#475569">previous / next</text>
+    <text x="506" y="170" font-size="11.5" fill="#475569">agent reads the answer</text>
+  </g>
+  <text x="320" y="188" text-anchor="end" font-size="11.5" fill="#475569">no</text>
+</svg>
